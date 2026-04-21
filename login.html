@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        :root {
+            --bg1: #eaf5ff;
+            --bg2: #f7fffc;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #cbd5e1;
+            --accent: #0f766e;
+            --accent-strong: #115e59;
+            --danger: #dc2626;
+            --success: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 10% 18%, #bfdbfe 0%, transparent 34%),
+                radial-gradient(circle at 90% 84%, #99f6e4 0%, transparent 35%),
+                linear-gradient(150deg, var(--bg1), var(--bg2));
+            display: grid;
+            place-items: center;
+            padding: 14px;
+        }
+
+        .viewport {
+            width: min(1080px, 96vw);
+            height: min(92vh, 700px);
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            box-shadow: 0 20px 55px rgba(15, 23, 42, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 65% 35%;
+            animation: rise 650ms cubic-bezier(0.2, 0.95, 0.68, 1);
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .form-pane {
+            padding: 28px 34px;
+            display: grid;
+            align-content: center;
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .form-shell {
+            width: min(440px, 100%);
+            margin: 0 auto;
+            display: grid;
+            gap: 14px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.55rem, 2.6vw, 1.95rem);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        form {
+            display: grid;
+            gap: 11px;
+            margin-top: 8px;
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 11px;
+            font-size: 0.95rem;
+            outline: none;
+            background: #fff;
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(153, 246, 228, 0.5);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 86px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 7px;
+            transform: translateY(-50%);
+            border: 0;
+            border-radius: 8px;
+            padding: 5px 9px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            color: #1e293b;
+            background: #e2e8f0;
+        }
+
+        .toggle-password:hover {
+            background: #cbd5e1;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .remember input {
+            width: 15px;
+            height: 15px;
+            margin: 0;
+        }
+
+        .status {
+            min-height: 20px;
+            margin: 0;
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        .status.error {
+            color: var(--danger);
+            animation: shake 280ms ease;
+        }
+
+        .status.success {
+            color: var(--success);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            30% { transform: translateX(-4px); }
+            60% { transform: translateX(4px); }
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+            box-shadow: 0 9px 22px rgba(15, 118, 110, 0.35);
+            transition: transform 160ms ease, filter 160ms ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.03);
+        }
+
+        .footer-link {
+            margin: 4px 0 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        a {
+            color: #0369a1;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .character-pane {
+            position: relative;
+            background:
+                radial-gradient(circle at 28% 12%, rgba(255, 255, 255, 0.84) 0%, transparent 42%),
+                linear-gradient(180deg, #dbeafe, #99f6e4);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.34);
+            filter: blur(1px);
+            animation: drift 6.8s ease-in-out infinite;
+        }
+
+        .glow.one {
+            width: 170px;
+            height: 86px;
+            top: 8%;
+            left: 12%;
+        }
+
+        .glow.two {
+            width: 200px;
+            height: 96px;
+            right: 8%;
+            bottom: 12%;
+            animation-delay: -2.7s;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(9px); }
+        }
+
+        .panda-scene {
+            width: min(300px, 94%);
+            display: grid;
+            gap: 12px;
+            justify-items: center;
+            z-index: 1;
+            user-select: none;
+        }
+
+        .bubble {
+            margin: 0;
+            max-width: 248px;
+            min-height: 36px;
+            border-radius: 11px;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #0f172a;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+        }
+
+        .panda-full {
+            --mx: 0;
+            --my: 0;
+            position: relative;
+            width: 220px;
+            height: 285px;
+            transform: translate(calc(var(--mx) * 6px), calc(var(--my) * 3px));
+            transition: transform 120ms linear;
+            animation: breathe 3.4s ease-in-out infinite;
+            filter: drop-shadow(0 14px 20px rgba(15, 23, 42, 0.25));
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: translate(calc(var(--mx) * 6px), calc(var(--my) * 3px)); }
+            50% { transform: translate(calc(var(--mx) * 6px), calc(var(--my) * 3px - 2px)); }
+        }
+
+        .panda-shadow {
+            position: absolute;
+            left: 50%;
+            bottom: 14px;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.19);
+            filter: blur(2px);
+        }
+
+        .panda-body {
+            position: absolute;
+            left: 50%;
+            top: 124px;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 138px;
+            border-radius: 46% 46% 42% 42%;
+            background: linear-gradient(180deg, #252f3e, #0f172a 68%);
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .panda-body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 48% 24%, rgba(255, 255, 255, 0.16), transparent 48%),
+                repeating-radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 6px);
+            opacity: 0.35;
+        }
+
+        .belly {
+            position: absolute;
+            left: 50%;
+            bottom: 16px;
+            transform: translateX(-50%);
+            width: 86px;
+            height: 92px;
+            border-radius: 46% 46% 40% 40%;
+            background: linear-gradient(180deg, #f8fafc, #dce7f4);
+        }
+
+        .panda-tail {
+            position: absolute;
+            width: 26px;
+            height: 24px;
+            border-radius: 50%;
+            background: #0f172a;
+            right: 24px;
+            top: 178px;
+            z-index: 1;
+        }
+
+        .panda-leg {
+            position: absolute;
+            width: 54px;
+            height: 45px;
+            border-radius: 52% 52% 44% 44%;
+            background: #0f172a;
+            bottom: 18px;
+            z-index: 3;
+        }
+
+        .panda-leg.left { left: 42px; }
+        .panda-leg.right { right: 42px; }
+
+        .panda-arm {
+            position: absolute;
+            width: 64px;
+            height: 27px;
+            border-radius: 14px;
+            background: #111827;
+            top: 161px;
+            z-index: 5;
+            transition: transform 240ms ease;
+        }
+
+        .panda-arm.left {
+            left: 18px;
+            transform-origin: right center;
+        }
+
+        .panda-arm.right {
+            right: 18px;
+            transform-origin: left center;
+        }
+
+        .paw {
+            position: absolute;
+            width: 23px;
+            height: 18px;
+            border-radius: 50%;
+            background: #dbe7f3;
+            top: 5px;
+        }
+
+        .panda-arm.left .paw { right: 3px; }
+        .panda-arm.right .paw { left: 3px; }
+
+        .panda-head {
+            position: absolute;
+            left: 50%;
+            top: 40px;
+            transform: translateX(-50%);
+            width: 148px;
+            height: 132px;
+            border-radius: 47% 47% 43% 43%;
+            background: linear-gradient(180deg, #f8fafc, #e5eef7);
+            border: 2px solid #1f2937;
+            overflow: hidden;
+            z-index: 6;
+        }
+
+        .panda-head::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-radial-gradient(circle at 70% 24%, rgba(255, 255, 255, 0.34) 0 2px, transparent 2px 6px),
+                radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.42), transparent 52%);
+            opacity: 0.26;
+            pointer-events: none;
+        }
+
+        .ear {
+            position: absolute;
+            width: 52px;
+            height: 54px;
+            border-radius: 50%;
+            background: #111827;
+            top: 24px;
+            z-index: 4;
+            transition: transform 180ms ease;
+        }
+
+        .ear.left { left: 30px; transform: rotate(-10deg); }
+        .ear.right { right: 30px; transform: rotate(10deg); }
+
+        .eye-patch {
+            position: absolute;
+            width: 42px;
+            height: 33px;
+            border-radius: 50%;
+            background: #111827;
+            top: 43px;
+            z-index: 2;
+        }
+
+        .eye-patch.left { left: 26px; }
+        .eye-patch.right { right: 26px; }
+
+        .eye {
+            position: absolute;
+            width: 16px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            top: 51px;
+            z-index: 3;
+            overflow: hidden;
+        }
+
+        .eye.left { left: 41px; }
+        .eye.right { right: 41px; }
+
+        .eye::after {
+            content: "";
+            position: absolute;
+            inset: -1px 0 auto;
+            height: 100%;
+            border-radius: 50%;
+            background: #dce8f3;
+            transform: translateY(-120%);
+            transition: transform 120ms ease;
+        }
+
+        .pupil {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #0f172a;
+            left: 4px;
+            top: 3px;
+            transform: translate(calc(var(--mx) * 4px), calc(var(--my) * 2px));
+            transition: transform 100ms linear;
+        }
+
+        .cheek {
+            position: absolute;
+            width: 20px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(244, 114, 182, 0.3);
+            top: 79px;
+            z-index: 2;
+        }
+
+        .cheek.left { left: 28px; }
+        .cheek.right { right: 28px; }
+
+        .nose {
+            position: absolute;
+            width: 16px;
+            height: 11px;
+            border-radius: 52% 52% 62% 62%;
+            background: #0f172a;
+            left: 50%;
+            top: 72px;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        .mouth {
+            position: absolute;
+            width: 30px;
+            height: 16px;
+            border-bottom: 3px solid #0f172a;
+            border-radius: 0 0 20px 20px;
+            left: 50%;
+            top: 84px;
+            transform: translateX(-50%);
+            z-index: 3;
+            transition: border-color 180ms ease, height 180ms ease;
+        }
+
+        .panda-full.blink .eye::after {
+            transform: translateY(0);
+        }
+
+        .panda-full.state-attentive .panda-head {
+            transform: translateX(calc(-50% + var(--mx) * 5px)) rotate(calc(var(--mx) * 5deg));
+        }
+
+        .panda-full.state-thinking .mouth {
+            width: 22px;
+            height: 10px;
+            top: 88px;
+        }
+
+        .panda-full.state-password .panda-arm.left {
+            transform: rotate(-52deg) translate(8px, -57px);
+        }
+
+        .panda-full.state-password .panda-arm.right {
+            transform: rotate(52deg) translate(-8px, -57px);
+        }
+
+        .panda-full.state-happy .mouth {
+            border-bottom-color: #15803d;
+            height: 20px;
+        }
+
+        .panda-full.state-happy .cheek {
+            background: rgba(244, 114, 182, 0.45);
+        }
+
+        .panda-full.state-error .ear.left { transform: rotate(-22deg); }
+        .panda-full.state-error .ear.right { transform: rotate(22deg); }
+
+        .panda-full.ear-twitch .ear.left {
+            animation: twitch-left 360ms ease;
+        }
+
+        .panda-full.ear-twitch .ear.right {
+            animation: twitch-right 360ms ease;
+        }
+
+        @keyframes twitch-left {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(-24deg); }
+        }
+
+        @keyframes twitch-right {
+            0%, 100% { transform: rotate(10deg); }
+            50% { transform: rotate(24deg); }
+        }
+
+        @media (max-width: 940px) {
+            .viewport {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .character-pane {
+                min-height: 320px;
+                border-top: 1px solid rgba(148, 163, 184, 0.35);
+            }
+
+            .form-pane {
+                padding: 22px 18px;
+            }
+
+            .form-shell {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="viewport" aria-label="Login Layout">
+        <section class="form-pane">
+            <div class="form-shell">
+                <h1>Welcome Back</h1>
+                <p class="subtitle">Sign in quickly. Panda will react while you type.</p>
+
+                <form id="loginForm" action="/login" method="post" novalidate>
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" autocomplete="username" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="password" name="password" autocomplete="current-password" required minlength="6">
+                            <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+
+                    <label class="remember" for="rememberMe">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+
+                    <p class="status" id="formStatus" aria-live="polite"></p>
+                    <button type="submit" class="btn">Login</button>
+                    <p class="footer-link">New here? <a href="register.html">Create an account</a></p>
+                </form>
+            </div>
+        </section>
+
+        <aside class="character-pane" aria-label="Interactive Panda">
+            <span class="glow one" aria-hidden="true"></span>
+            <span class="glow two" aria-hidden="true"></span>
+
+            <div class="panda-scene" id="pandaScene">
+                <p class="bubble" id="pandaBubble">Hi! I am your fluffy panda guide.</p>
+                <div class="panda-full state-idle" id="panda">
+                    <span class="panda-shadow"></span>
+                    <span class="ear left"></span>
+                    <span class="ear right"></span>
+
+                    <span class="panda-tail"></span>
+
+                    <div class="panda-body">
+                        <span class="belly"></span>
+                    </div>
+                    <span class="panda-leg left"></span>
+                    <span class="panda-leg right"></span>
+
+                    <span class="panda-arm left"><span class="paw"></span></span>
+                    <span class="panda-arm right"><span class="paw"></span></span>
+
+                    <div class="panda-head">
+                        <span class="eye-patch left"></span>
+                        <span class="eye-patch right"></span>
+                        <span class="eye left"><span class="pupil"></span></span>
+                        <span class="eye right"><span class="pupil"></span></span>
+                        <span class="cheek left"></span>
+                        <span class="cheek right"></span>
+                        <span class="nose"></span>
+                        <span class="mouth"></span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+/* =========================
+   ENHANCED PANDA ENGINE
+   (Enhance Only Version)
+========================= */
+
+const loginForm = document.getElementById("loginForm");
+const username = document.getElementById("username");
+const passwordField = document.getElementById("password");
+const togglePasswordBtn = document.getElementById("togglePassword");
+const formStatus = document.getElementById("formStatus");
+const pandaScene = document.getElementById("pandaScene");
+const panda = document.getElementById("panda");
+const pandaBubble = document.getElementById("pandaBubble");
+
+const pandaMoods = [
+  "state-idle",
+  "state-attentive",
+  "state-thinking",
+  "state-password",
+  "state-happy",
+  "state-error"
+];
+
+const setPandaState = (msg, mood="state-idle") => {
+  if(pandaBubble) pandaBubble.textContent = msg;
+  if(panda){
+    panda.classList.remove(...pandaMoods);
+    panda.classList.add(mood);
+  }
+};
+
+const blink = () => {
+  if(!panda) return;
+  panda.classList.add("blink");
+  setTimeout(()=>panda.classList.remove("blink"),140);
+};
+
+const scheduleBlink = () => {
+  const delay = 1800 + Math.random()*2200;
+  setTimeout(()=>{ blink(); scheduleBlink(); }, delay);
+};
+
+const trackPointer = (e) => {
+  if(!pandaScene || !panda) return;
+
+  const rect = pandaScene.getBoundingClientRect();
+  let x = ((e.clientX - rect.left)/rect.width - .5)*2;
+  let y = ((e.clientY - rect.top)/rect.height - .5)*2;
+
+  x = Math.max(-1,Math.min(1,x));
+  y = Math.max(-1,Math.min(1,y));
+
+  panda.style.setProperty("--mx",(x*1.2).toFixed(3));
+  panda.style.setProperty("--my",(y*1.1).toFixed(3));
+};
+
+if(pandaScene){
+  pandaScene.addEventListener("mousemove",trackPointer);
+
+  pandaScene.addEventListener("mouseleave",()=>{
+    panda.style.setProperty("--mx","0");
+    panda.style.setProperty("--my","0");
+  });
+
+  pandaScene.addEventListener("click",()=>{
+    panda.classList.add("ear-twitch");
+    setTimeout(()=>panda.classList.remove("ear-twitch"),360);
+  });
+}
+
+if(togglePasswordBtn){
+  togglePasswordBtn.addEventListener("click",()=>{
+    const isPass = passwordField.type==="password";
+    passwordField.type = isPass ? "text":"password";
+    togglePasswordBtn.textContent = isPass ? "Hide":"Show";
+
+    if(isPass){
+      setPandaState("I can see it now 👀… Don’t worry.", "state-attentive");
+    } else {
+      setPandaState("Secret hidden again 🔒", "state-password");
+    }
+  });
+}
+
+if(username){
+  username.addEventListener("focus",()=>{
+    setPandaState("Typing username? I’m watching.", "state-attentive");
+  });
+
+  username.addEventListener("input",()=>{
+    if(username.value.length>=3){
+      setPandaState("Nice username 😄", "state-happy");
+    } else {
+      setPandaState("Add a few more characters.", "state-thinking");
+    }
+  });
+}
+
+if(passwordField){
+  passwordField.addEventListener("focus",()=>{
+    setPandaState("Password detected 🙈", "state-password");
+  });
+
+  passwordField.addEventListener("input",()=>{
+    if(passwordField.value.length>=6){
+      setPandaState("Strong password 🔐", "state-happy");
+    } else {
+      setPandaState("Keep typing…", "state-password");
+    }
+  });
+}
+
+if(loginForm){
+  loginForm.addEventListener("focusout",()=>{
+    if(!loginForm.contains(document.activeElement)){
+      setPandaState("Ready when you are.", "state-idle");
+    }
+  });
+
+  loginForm.addEventListener("submit",(e)=>{
+    e.preventDefault();
+
+    if(!loginForm.checkValidity()){
+      if(formStatus){
+        formStatus.textContent="Please complete all fields.";
+        formStatus.className="status error";
+      }
+      setPandaState("Something’s missing.", "state-error");
+      return;
+    }
+
+    if(formStatus){
+      formStatus.textContent="Logging you in…";
+      formStatus.className="status success";
+    }
+
+    setPandaState("All good 🚀", "state-happy");
+  });
+}
+
+scheduleBlink();
+</script>
+</body>
+</html>
